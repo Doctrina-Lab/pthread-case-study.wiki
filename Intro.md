@@ -56,4 +56,16 @@ I/O operations to complete
 
 ## Programming model
 
-Even if you never write a threaded program, you may benefit from understanding the threaded programming model of independent functions with explicit dependencies. These are "mental models" that are more or less independent of the specific code sequences you write. Cleanly isolating functionally independent code may even make sequential programs easier to understand and maintain. 
+Even if you never write a threaded program, you may benefit from understanding the threaded programming model of independent functions with explicit dependencies. These are "mental models" that are more or less independent of the specific code sequences you write. Cleanly isolating functionally independent code may even make sequential programs easier to understand and maintain.
+
+## Costs of threading
+
+* computing overhead because of thread synchronization and scheduling overhead
+* programming discipline
+* harder to debug
+
+## To thread or not to thread
+
+The most obvious candidates for threaded coding are new applications that accomplish the following:
+* Perform extensive computation that can be parallelized
+* Perform substantial I/O which can be overlapped to improve throughput — many threads can wait for different I/O requests at the same time.
