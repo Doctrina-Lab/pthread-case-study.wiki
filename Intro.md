@@ -69,3 +69,17 @@ Even if you never write a threaded program, you may benefit from understanding t
 The most obvious candidates for threaded coding are new applications that accomplish the following:
 * Perform extensive computation that can be parallelized
 * Perform substantial I/O which can be overlapped to improve throughput — many threads can wait for different I/O requests at the same time.
+
+# POSIX thread concepts
+
+## Architectural overview
+
+With Pthreads you create an execution context (thread) by calling `pthread_create`.
+Creating a thread also schedules the thread for execution, and it will begin by calling a "thread start function" that you specified.
+Pthreads allows you to specify scheduling parameters either at the time you create the thread, or later on while the thread is running.
+A thread normally terminates when it calls `pthread_exit`, or returns from the thread start function, although we will encounter a few other possibilities later.
+
+The primary Pthreads synchronization model uses _mutexes_ for protection and _condition variables_ for communication.
+You can also use other synchronization mechanisms such as semaphores, pipes, and message queues.
+A mutex allows one thread to lock shared data while using it so that other threads cannot accidentally interfere.
+A condition variable allows a thread to wait for shared data to reach some desired state (such as "queue not empty" or "resource available").
