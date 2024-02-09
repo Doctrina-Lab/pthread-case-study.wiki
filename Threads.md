@@ -1,0 +1,9 @@
+# Creating and using threads
+
+> Detaching a thread that is still running doesn't affect the thread in any way - it just informs the system that the thread's resources can be reclaimed when the thread eventually terminates.
+
+Although "thread evaporation" is sometimes useful, most of the time your process will outlive the individual threads you create. To be sure that resources used by terminated threads are available to the process, you should always detach each thread you create when you're finished with it. Threads that have terminated but are not detached may retain virtual memory, including their stacks, as well as other system resources. Detaching a thread tells the system that you no longer need that thread, and allows the system to reclaim the resources it has allocated to the thread.
+
+If you need to know a thread's return value, or if you need to know when a thread has completed, call `pthread_join`. The `pthread_join` function will block the caller until the thread you specify has terminated, and then, optionally, store the terminated thread's return value. Calling `thread_join` detaches the specified thread automatically.
+
+When the call to `pthread_join` returns, the joinee has been deatached and you can't join with it again. In the rare cases where more than one thread might need to know when some particular thread has terminated, the threads should wait on a condition variable instead of calling `pthread_join`. The terminating thread would store its return value (or any other information) in some known location, and broadcast the condition variable to wake all threads that might be interested.
