@@ -20,3 +20,5 @@ When the call to `pthread_join` returns, the joinee has been deatached and you c
 There are also might be "substates" or additional states:
 * "terminated" might be divided into "exited" and "canceled"
 * "blocked" might be broken up into "blocked on conditional variable", "blocked on mutex", "blocked on read"
+
+![](https://github.com/VMironiuk/learning-pthreads/blob/e8e70ab9eae771cdd3ed0d5f66791b3cbfb4b77b/wiki-resources/Screenshot%202024-02-10%20at%2007.02.40.png)
