@@ -10,4 +10,8 @@ Most invariants can be "broken," and are routinely broken, during isolated areas
 
 "Predicates" are logical expressions that describe the state of invariants needed by your code. In English, predicates can be expressed as statements like "the queue is empty" or "the resource is available." A predicate may be a boolean variable with a TRUE or FALSE value, or it may be the result of testing whether a pointer is NULL. A predicate may also be a more complicated expression, such as determining whether a counter is greater than some threshold. A predicate may even be a value returned from some function. For example, you might call select or poll to determine whether a file is ready for input.
 
-# Mutexes (TODO)
+# Mutexes
+
+Consider these two common solutions to prevent deadlocks:
+* **Fixed locking hierarchy**: All code that needs both `mutex_a` and `mutex_b` must _always_ lock `mutex_a` first and then `mutex_b`.
+* **Try and back off**: After locking the first mutex of some set (which can be allowed to block), use `pthread_mutex_try_lock` to lock additional mutexes in the set. If an attempt fails, release all mutexes in the set and start again.
