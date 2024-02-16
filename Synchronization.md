@@ -15,3 +15,13 @@ Most invariants can be "broken," and are routinely broken, during isolated areas
 Consider these two common solutions to prevent deadlocks:
 * **Fixed locking hierarchy**: All code that needs both `mutex_a` and `mutex_b` must _always_ lock `mutex_a` first and then `mutex_b`.
 * **Try and back off**: After locking the first mutex of some set (which can be allowed to block), use `pthread_mutex_try_lock` to lock additional mutexes in the set. If an attempt fails, release all mutexes in the set and start again.
+
+# Condition variables
+
+A condition variable is used for communicating information about the state of shared data. You would use a condition variable to signal that a queue was no longer empty, or that it had become empty, or that anything else needs to be done or can be done within the shared data manipulated by threads in your program.
+
+A condition variable is a "signaling mechanism" associated with a mutex and by extension is also associated with the shared data protected by the mutex. Waiting on a condition variable atomically releases the associated mutex and waits until another thread signals (to wake one waiter) or broadcasts (to wake all waiters) the condition variable. The mutex must always be locked when you wait on a condition variable and, when a thread wakes up from a condition variable wait, it always resumes with the mutex locked.
+
+The shared data associated with a condition variable, for example, the queue "full" and "empty" conditions, are the predicates. A condition variable is the mechanism your program uses to wait for a predicate to become true, and to communicate to other threads that it might be true. In other words, a condition variable allows threads using the queue to exchange information about the changes to the queue state.
+
+> Condition variables are for signaling, not for mutual exclusion.
