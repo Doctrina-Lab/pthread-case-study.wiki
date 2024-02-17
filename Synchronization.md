@@ -25,3 +25,5 @@ A condition variable is a "signaling mechanism" associated with a mutex and by e
 The shared data associated with a condition variable, for example, the queue "full" and "empty" conditions, are the predicates. A condition variable is the mechanism your program uses to wait for a predicate to become true, and to communicate to other threads that it might be true. In other words, a condition variable allows threads using the queue to exchange information about the changes to the queue state.
 
 > Condition variables are for signaling, not for mutual exclusion.
+
+A condition variable should be associated with a single predicate. If you try to share one condition variable between several predicates, or use several condition variables for a single predicate, you're risking deadlock or race problems.
