@@ -27,3 +27,5 @@ The shared data associated with a condition variable, for example, the queue "fu
 > Condition variables are for signaling, not for mutual exclusion.
 
 A condition variable should be associated with a single predicate. If you try to share one condition variable between several predicates, or use several condition variables for a single predicate, you're risking deadlock or race problems.
+
+> Condition variables and their predicates are "linked" - for best results, treat them that way!
