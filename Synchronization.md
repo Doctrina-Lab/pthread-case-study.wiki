@@ -29,3 +29,13 @@ The shared data associated with a condition variable, for example, the queue "fu
 A condition variable should be associated with a single predicate. If you try to share one condition variable between several predicates, or use several condition variables for a single predicate, you're risking deadlock or race problems.
 
 > Condition variables and their predicates are "linked" - for best results, treat them that way!
+
+Each condition variable must be associated with a specific mutex, and with a predicate condition. When a thread waits on a condition variable it must always have the associated mutex locked. Remember that the condition variable wait operation will _unlock_ the mutex for you before blocking the thread, and it will _relock_ the mutex before returning to your code.
+
+All threads that wait on any one condition variable concurrently (at the same time) must specify the _same_ associated mutex.
+
+It is important that you test the predicate after locking the appropriate mutex and before waiting on the condition variable. If a thread signals or broadcasts a condition variable while no threads are waiting, nothing happens. If some other thread calls thread_cond_wait right after that, it will keep waiting regardless of the fact that the condition variable was just signaled, which means that if a thread waits when it doesn't have to, it may never wake up. Because the mutex remains locked until the thread is blocked on the condition variable, the predicate cannot become set between the predicate test and the wait - the mutex is locked and no other thread can change the shared data, including the predicate.
+
+> Always test your predicate; and then test it again!
+
+It is equally important that you test the predicate again when the thread wakes up. You should always wait for a condition variable in a loop, to protect against program errors, multiprocessor races, and spurious wakeups.
