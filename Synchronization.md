@@ -47,3 +47,5 @@ There are a lot of reasons why it is a good idea to write code that does not ass
 * **Spurious wakeups**
 
 It usually takes only a few instructions to retest your predicate, and it is a good programming discipline. Continuing without retesting the predicate could lead to serious application errors that might be difficult to track down later. So don't make assumptions: Always wait for a condition variable in a while loop testing the predicate.
+
+Remember that `pthread_cond_wait` unlocks the mutex before waiting, and relocks the mutex before returning to the caller.
