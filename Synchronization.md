@@ -49,3 +49,14 @@ There are a lot of reasons why it is a good idea to write code that does not ass
 It usually takes only a few instructions to retest your predicate, and it is a good programming discipline. Continuing without retesting the predicate could lead to serious application errors that might be difficult to track down later. So don't make assumptions: Always wait for a condition variable in a while loop testing the predicate.
 
 Remember that `pthread_cond_wait` unlocks the mutex before waiting, and relocks the mutex before returning to the caller.
+
+# Memory visibility between threads
+
+Pthreads provides a few basic rules about memory visibility. You can count on all implementations of the standard to follow these rules:
+
+1. Whatever memory values a thread can see when it calls thread_create can also be seen by the new thread when it starts. Any data written to
+memory after the call to pthread_ _create may not necessarily be seen by the new thread, even if the write occurs before the thread starts.
+2. Whatever memory values a thread can see when it unlocks a mutex, either directly or by waiting on a condition variable, can also be seen by any thread that later locks the same mutex. Again, data written after the mutex is unlocked may not necessarily be seen by the thread that locks the mutex, even fi the write occurs before the lock.
+3. Whatever memory values a thread can see when it terminates, either by
+cancellation, returning from its start function, or by calling thread_exit, can also be seen by the thread that joins with the terminated thread by calling pthread_join. And, of course, data written after the thread terminates may not necessarily be seen by the thread that joins, even if the write occurs before the join.
+4. Whatever memory values a thread can see when it signals or broadcasts a condition variable can also be seen by any thread that is awakened by that signal or broadcast. And, one more time, data written after the signal or broadcast may not necessarily be seen by the thread that wakes up, even if the write occurs before it awakens.
